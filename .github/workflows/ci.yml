@@ -1,0 +1,58 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run check && npm test
+      - run: cp dist/index.js site/bahttext.js
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with: { path: site }
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - run: go vet ./... && go test ./...
+        working-directory: go
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ['3.9', '3.14'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '${{ matrix.python }}' }
+      - run: pip install -q ./python && python python/test_bahttext.py
+  java:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { java: [17, 21] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '${{ matrix.java }}', cache: maven }
+      - run: mvn -q -B test
+        working-directory: java
+  mysql:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { image: ['mysql:8.4', 'mariadb:11.4'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: test/mysql.sh ${{ matrix.image }}
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: [typescript, go, python, java, mysql]
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

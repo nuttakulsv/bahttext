@@ -1,0 +1,21 @@
+{
+  "name": "@nuttakulsv/bahttext",
+  "version": "1.0.0",
+  "description": "Baht text for TypeScript, JavaScript, Go, Java, Python, PostgreSQL and MySQL. Exact to the satang, no dependencies.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "check": "tsc -p tsconfig.check.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "repository": "github:nuttakulsv/bahttext",
+  "license": "MIT",
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0", "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
