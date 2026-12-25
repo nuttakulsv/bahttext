@@ -33,6 +33,7 @@ export function bahttext(amount: number | string | bigint): string {
   const match = AMOUNT.exec(String(amount).trim());
   if (!match) throw new RangeError(`not an amount: ${amount}`);
   const [, sign, whole = '', fraction = ''] = match;
+  if (whole.length > 80) throw new RangeError('amount is too long');
   const decimals = fraction.padEnd(3, '0');
   const satang = BigInt(whole.replaceAll(',', '') + decimals.slice(0, 2)) + (decimals[2]! >= '5' ? 1n : 0n);
   if (satang === 0n) return 'ศูนย์บาทถ้วน';

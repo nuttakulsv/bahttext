@@ -20,7 +20,7 @@ test('numbers and bigint', () => {
 });
 
 test('refuses what it cannot read exactly', () => {
-  for (const bad of ['', ' ', 'abc', '1e3', '1,23', '1.', '.5', '--1', '๑๒', NaN, Infinity, 1e15, null, undefined, {}])
+  for (const bad of ['', ' ', 'abc', '1e3', '1,23', '1.', '.5', '--1', '๑๒', NaN, Infinity, 1e15, '9'.repeat(81), null, undefined, {}])
     assert.throws(() => bahttext(bad as never), RangeError, String(bad));
 });
 

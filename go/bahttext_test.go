@@ -33,7 +33,7 @@ func TestSatang(t *testing.T) {
 }
 
 func TestRejects(t *testing.T) {
-	for _, bad := range []string{"", " ", "abc", "1e3", "1,23", "1.", ".5", "--1", "1 000", "NaN", "๑๒"} {
+	for _, bad := range []string{"", " ", "abc", "1e3", "1,23", "1.", ".5", "--1", "1 000", "NaN", "๑๒", strings.Repeat("9", 81)} {
 		if got, err := Text(bad); err == nil {
 			t.Errorf("%q was read as %s", bad, got)
 		}

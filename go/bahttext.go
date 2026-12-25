@@ -20,7 +20,7 @@ var (
 // Decimal types fit with their String method.
 func Text(s string) (string, error) {
 	m := amount.FindStringSubmatch(strings.TrimSpace(s))
-	if m == nil {
+	if m == nil || len(m[2]) > 80 {
 		return "", fmt.Errorf("bahttext: not an amount: %q", s)
 	}
 	decimals := m[3] + "000"

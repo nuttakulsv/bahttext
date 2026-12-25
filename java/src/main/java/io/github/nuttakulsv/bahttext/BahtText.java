@@ -12,6 +12,10 @@ public final class BahtText {
 
     /** 121.50 is หนึ่งร้อยยี่สิบเอ็ดบาทห้าสิบสตางค์. Rounds half up to the satang. */
     public static String of(BigDecimal amount) {
+        // new BigDecimal("1E+999999999") is short to write and gigabytes to print.
+        long wholeDigits = (long) amount.precision() - amount.scale();
+        if (wholeDigits > 60) throw new IllegalArgumentException("amount is too long");
+        if (wholeDigits < -2) return "ศูนย์บาทถ้วน";
         String satang = amount.setScale(2, RoundingMode.HALF_UP).abs().unscaledValue().toString();
         if (satang.equals("0")) return "ศูนย์บาทถ้วน";
         satang = "0".repeat(Math.max(0, 3 - satang.length())) + satang;

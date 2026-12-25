@@ -1,6 +1,6 @@
 {
   "name": "@nuttakulsv/bahttext",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Baht text for TypeScript, JavaScript, Go, Java, Python, PostgreSQL and MySQL. Exact to the satang, no dependencies.",
   "type": "module",
   "main": "dist/index.js",

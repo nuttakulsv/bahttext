@@ -60,7 +60,7 @@ bahttext("121.50")  # รับ Decimal, int, float ด้วย
 <dependency>
   <groupId>com.github.nuttakulsv</groupId>
   <artifactId>bahttext</artifactId>
-  <version>v1.0.0</version>
+  <version>v1.0.1</version>
 </dependency>
 ```
 

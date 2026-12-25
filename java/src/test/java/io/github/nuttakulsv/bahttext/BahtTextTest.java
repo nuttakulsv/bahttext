@@ -1,6 +1,7 @@
 package io.github.nuttakulsv.bahttext;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
@@ -23,5 +24,12 @@ class BahtTextTest {
     void whole() {
         assertEquals("หนึ่งล้านบาทถ้วน", BahtText.of(1_000_000));
         assertEquals("หนึ่งล้านบาทถ้วน", BahtText.of(new BigDecimal("1E+6")));
+    }
+
+    @Test
+    void hugeExponents() {
+        assertThrows(IllegalArgumentException.class, () -> BahtText.of(new BigDecimal("1E+999999999")));
+        assertEquals("ศูนย์บาทถ้วน", BahtText.of(new BigDecimal("1E-999999999")));
+        assertEquals("หนึ่งสตางค์", BahtText.of(new BigDecimal("0.005")));
     }
 }

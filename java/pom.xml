@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.nuttakulsv</groupId>
   <artifactId>bahttext</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <name>bahttext</name>
   <description>Baht text for Java</description>
   <url>https://github.com/nuttakulsv/bahttext</url>

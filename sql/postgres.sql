@@ -15,6 +15,7 @@ begin
   if amount in ('NaN', 'Infinity', '-Infinity') then
     raise exception 'not an amount: %', amount using errcode = '22023';
   end if;
+  if abs(amount) >= 1e60 then raise exception 'amount is too long' using errcode = '22003'; end if;
   rounded := round(abs(amount), 2);
   if rounded = 0 then return 'ศูนย์บาทถ้วน'; end if;
   parts := string_to_array(rounded::text, '.');

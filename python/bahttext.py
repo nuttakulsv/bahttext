@@ -17,11 +17,19 @@ def bahttext(amount: "int | str | Decimal | float") -> str:
         if abs(amount) > 2**53 / 100:
             raise ValueError("too large for a float, pass a Decimal or str")
         amount = Decimal(repr(amount))
+    if isinstance(amount, Decimal) and amount.is_finite():
+        # Decimal("1E+999999999") is short to write and gigabytes to print.
+        if amount.adjusted() >= 60:
+            raise ValueError("amount is too long")
+        if amount.adjusted() < -3:
+            amount = Decimal(0)
     text = format(amount, "f") if isinstance(amount, Decimal) else str(amount).strip()
     match = _AMOUNT.fullmatch(text)
     if not match:
         raise ValueError(f"not an amount: {amount!r}")
     sign, whole, fraction = match.groups()
+    if len(whole) > 80:
+        raise ValueError("amount is too long")
     fraction = (fraction or "").ljust(3, "0")
     satang = int(whole.replace(",", "") + fraction[:2]) + (fraction[2] >= "5")
     if satang == 0:

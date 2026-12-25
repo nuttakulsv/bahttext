@@ -13,7 +13,7 @@ bahttext(121.5) // หนึ่งร้อยยี่สิบเอ็ดบ�
 | TypeScript | `npm install github:nuttakulsv/bahttext` | `bahttext('121.50')` |
 | Go | `go get github.com/nuttakulsv/bahttext/go` | `bahttext.Text("121.50")`, `bahttext.Satang(12150)` |
 | Python | `pip install "git+https://github.com/nuttakulsv/bahttext#subdirectory=python"` | `bahttext("121.50")` |
-| Java 17+ | JitPack `com.github.nuttakulsv:bahttext:v1.0.0` | `BahtText.of(new BigDecimal("121.50"))` |
+| Java 17+ | JitPack `com.github.nuttakulsv:bahttext:v1.0.1` | `BahtText.of(new BigDecimal("121.50"))` |
 | PostgreSQL, MySQL | run [`sql/postgres.sql`](sql/postgres.sql) or [`sql/mysql.sql`](sql/mysql.sql) | `select bahttext(121.50)` |
 
 - Rounds half up to the satang.
