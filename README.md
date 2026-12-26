@@ -101,6 +101,8 @@ select total, bahttext(total) from invoices;
 ## ที่เกี่ยวข้อง
 
 - [thai-speakable](https://github.com/nuttakulsv/thai-speakable) แปลงทั้งประโยคให้ระบบอ่านออกเสียงอ่านถูก
+- [thai-etax-invoice](https://github.com/nuttakulsv/thai-etax-invoice) สร้างและเซ็น XML ของ e-Tax Invoice
+- [thai-tax-id](https://github.com/nuttakulsv/thai-tax-id) ค้นชื่อ ที่อยู่ และ VAT จากเลขผู้เสียภาษี
 - [promptpay-slip-parser](https://github.com/nuttakulsv/promptpay-slip-parser) อ่านสลิปโอนเงินและกันสลิปซ้ำ
 
 MIT
